@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunal_Alerts — Product Brochure</title>
+  <style>
+    :root {
+      --primary: #0f3d6e;
+      --accent: #0ea5a4;
+      --alert: #dc2626;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      line-height: 1.5;
+      padding: 24px 12px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #145388 60%, #0d6b7c 100%);
+      color: var(--white);
+      padding: 36px 40px 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+    }
+
+    .content {
+      padding: 30px 40px 34px;
+      display: grid;
+      gap: 26px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .benefit {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--white);
+    }
+
+    .benefit strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .benefit span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .step small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td.highlight, th.highlight {
+      background: #ecfeff;
+      color: #0f3d6e;
+      font-weight: 700;
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-box figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact {
+      background: #0f172a;
+      color: var(--white);
+      padding: 24px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .contact p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+
+    .contact-list a {
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .two-col, .benefits-grid, .flow, .preview-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero, .content, .contact { padding: 24px; }
+    }
+
+    @media print {
+      body { background: var(--white); padding: 0; }
+      .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+      .hero, .contact, .step, .card, td.highlight, th.highlight {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <div class="badge">Turnkey Platform · 100% White-Label</div>
+      <h1>Comunal_Alerts — Mobile Alerts &amp; Broadcast</h1>
+      <p>
+        Your own direct mobile channel on every citizen's, member's, or customer's phone:
+        differentiated audible alerts, zero per-message fees, and full organizational ownership.
+      </p>
+    </header>
+
+    <main class="content">
+      <section class="two-col">
+        <div class="card">
+          <h3>Why conventional channels fall short</h3>
+          <ul>
+            <li><strong>Social media:</strong> algorithms hide urgent notices from most followers.</li>
+            <li><strong>Messaging channels:</strong> muted by default inside secondary tabs.</li>
+            <li><strong>Mass SMS:</strong> expensive per message with hard-to-maintain phone lists.</li>
+            <li><strong>Third-party SaaS:</strong> recurring USD subscriptions and external control.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ideal for</h3>
+          <ul>
+            <li><strong>Municipalities &amp; local agencies:</strong> outages, works, schedules &amp; civic updates.</li>
+            <li><strong>Civil defense &amp; fire services:</strong> weather warnings and urgent safety alerts.</li>
+            <li><strong>Cooperatives, schools, clubs &amp; unions:</strong> official member announcements.</li>
+            <li><strong>Businesses &amp; retail:</strong> direct customer reminders and key notices.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>How it works in 4 simple steps</h2>
+        <div class="flow">
+          <div class="step">
+            <div class="step-num">1</div>
+            <strong>Secure Web Panel</strong>
+            <small>Operator signs in with 2FA, composes the alert, and sets priority.</small>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <strong>Confirmation</strong>
+            <small>Pre-send review, duplicate-send protection, and full audit log.</small>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <strong>Mass Broadcast</strong>
+            <small>Instant delivery to thousands of phones with zero per-message cost.</small>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <strong>On-Screen Alert</strong>
+            <small>Distinct sound, vibration, and offline-ready in-app history.</small>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Key benefits</h2>
+        <div class="benefits-grid">
+          <div class="benefit">
+            <strong>Audible priority tiers</strong>
+            <span>Normal and High priority levels with custom tones and vibration on lock screens.</span>
+          </div>
+          <div class="benefit">
+            <strong>Zero-friction privacy</strong>
+            <span>Recipients install once and connect—no accounts, passwords, or phone numbers.</span>
+          </div>
+          <div class="benefit">
+            <strong>Older phone support</strong>
+            <span>Lightweight native Android app optimized from Android 6.0 and entry-level hardware.</span>
+          </div>
+          <div class="benefit">
+            <strong>Operational security</strong>
+            <span>Admin/Operator roles, mandatory 2FA, and delivery status tracking.</span>
+          </div>
+          <div class="benefit">
+            <strong>100% own brand</strong>
+            <span>Custom logo, colors, tones, and live organization-name updates without rebuilds.</span>
+          </div>
+          <div class="benefit">
+            <strong>Predictable scale</strong>
+            <span>Broadcast to 100 or 50,000 devices with no per-message fees or SaaS lock-in.</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>System preview</h2>
+        <div class="preview-strip">
+          <figure class="preview-box">
+            <img src="../assets/screenshots/01-panel-envio.png" alt="Web Administration Panel">
+            <figcaption>Web admin panel — publish alerts in under 30 seconds</figcaption>
+          </figure>
+          <figure class="preview-box">
+            <img src="../assets/screenshots/04-app-ultimo-aviso.png" alt="Native Android App">
+            <figcaption>Native Android app — instant audible alerts and offline history</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Comparison against alternatives</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th class="highlight">Comunal_Alerts</th>
+              <th>Messaging Channels</th>
+              <th>Social Media</th>
+              <th>Mass SMS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Custom sound on lock screen</td>
+              <td class="highlight">Yes (Normal / High)</td>
+              <td>Muted</td>
+              <td>No (algorithm)</td>
+              <td>Generic</td>
+            </tr>
+            <tr>
+              <td>Cost per message sent</td>
+              <td class="highlight">None</td>
+              <td>None</td>
+              <td>Paid reach</td>
+              <td>High per unit</td>
+            </tr>
+            <tr>
+              <td>No sign-up or phone number needed</td>
+              <td class="highlight">Yes</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>100% own brand &amp; data control</td>
+              <td class="highlight">Yes</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <div>
+        <h3>Schedule a live demonstration</h3>
+        <p>Turnkey delivery · Full white-label customization · Operator training included</p>
+      </div>
+      <div class="contact-list">
+        <div><strong>Contact:</strong> Orlando</div>
+        <div><strong>WhatsApp:</strong> <a href="https://wa.me/543814720355">+54 381 472-0355</a></div>
+        <div><strong>Email:</strong> <a href="mailto:info@mastercode.net.ar">info@mastercode.net.ar</a></div>
+        <div><strong>GitHub:</strong> <a href="https://github.com/osposto">github.com/osposto</a></div>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>
